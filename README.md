@@ -3,7 +3,7 @@
 To write a program for setting up Spring Security in a Spring Boot project to secure endpoints with basic authentication and role-based access control.
 
 ## ALGORITHM:
-Create a Spring Boot Project with the following dependencies:
+1.Create a Spring Boot Project with the following dependencies:
 
 Spring Web
 
@@ -13,18 +13,19 @@ Spring Boot DevTools (optional)
 
 Add Spring Security dependency in pom.xml (if not using Spring Initializr).
 
-Create a configuration class extending WebSecurityConfigurerAdapter (or using SecurityFilterChain for newer Spring versions).
+2. Create a configuration class extending WebSecurityConfigurerAdapter (or using SecurityFilterChain for newer Spring versions).
 
-Define an in-memory user with username, password, and roles using UserDetailsService.
+3. Define an in-memory user with username, password, and roles using UserDetailsService.
 
-Secure your REST endpoints using annotations or in the security config class.
+4. Secure your REST endpoints using annotations or in the security config class.
 
-Run and test the app using a browser or Postman:
+5. Run and test the app using a browser or Postman:
 
-Secure endpoints will prompt for username and password.
+6. Secure endpoints will prompt for username and password.
 
 ## PROGRAM CODE:
-###pom.xml (Dependencies)
+### pom.xml (Dependencies)
+```
 <dependencies>
     <dependency>
         <groupId>org.springframework.boot</groupId>
@@ -35,7 +36,9 @@ Secure endpoints will prompt for username and password.
         <artifactId>spring-boot-starter-security</artifactId>
     </dependency>
 </dependencies>
+```
 ### SecurityConfig.java (Spring Boot 3.x / Spring Security 6+)
+```java
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig {
@@ -60,7 +63,9 @@ public class SecurityConfig {
         return new InMemoryUserDetailsManager(user);
     }
 }
-###HelloController.java
+```
+### HelloController.java
+```java
 @RestController
 public class HelloController {
 
@@ -74,3 +79,14 @@ public class HelloController {
         return "This is a secured endpoint. You are authenticated!";
     }
 }
+```
+### output
+
+<img width="1920" height="1200" alt="image" src="https://github.com/user-attachments/assets/eb4cba65-5082-4301-abee-02939e1c1aa5" />
+
+<img width="1920" height="1200" alt="image" src="https://github.com/user-attachments/assets/fa59c4b5-c47a-4eb5-b93a-26c04a4909f9" />
+
+<img width="1920" height="1200" alt="image" src="https://github.com/user-attachments/assets/4c6ba97f-8f03-47a6-8048-ec99b024d42f" />
+
+### Result: 
+Spring Security was successfully implemented in the Spring Boot project to secure endpoints using Basic Authentication and role-based access control.
